@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcus Uno · COMSKIL e-Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+// Show the laptop intro unless the visitor opened a link to one output.
+if (!/^#output-\d+$/.test(location.hash)) document.documentElement.classList.add('intro-on');
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<!-- The page scrolls through this tall track; the stage stays pinned and is animated from scroll progress. -->
+<div class="track">
+<div class="viewport">
+<div class="stage" id="stage">
+
+<!-- MEETING LAYER -->
+<div class="layer">
+<div class="meet-top" id="meetTop" aria-hidden="true">
+<span>COMSKIL · Session [10] · December 2026</span>
+<span class="row8"><span class="rec dot10"></span>Recording · [00:42:17]</span>
+</div>
+<div class="stagewrap" id="stageWrap"></div>
+
+<div class="reel-head" id="reelHead">
+<span>Marcus Uno<br><span class="muted">COMSKIL e-Portfolio · Term 1</span></span>
+<span>About</span>
+</div>
+<div class="reel-label" id="reelLabel">
+<svg width="120" height="18" viewBox="0 0 120 18"><path d="M4 16 Q 60 -6 116 16" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>
+<span class="label-title" id="labelTitle"></span>
+<span class="muted small" id="labelCount"></span>
+</div>
+
+<div class="chat" id="chat">
+<div class="chat-head"><span>Meeting chat</span><span class="muted">Everyone</span></div>
+<div id="chatList" class="chat-list"></div>
+</div>
+</div>
+
+<div class="toast-wrap" id="toast">
+<div class="toast">
+<span class="row8"><span class="dot8 green"></span>You are sharing your screen</span>
+<button class="btn red" type="button" id="stopBtn">Stop presenting</button>
+</div>
+</div>
+
+<div class="controls" id="controls">
+<span class="ctl">Mute</span>
+<span class="ctl">Stop video</span>
+<span class="ctl accent-text">Share screen</span>
+<span class="ctl">Participants · 6</span>
+<button class="btn red" type="button" id="leaveBtn">Leave</button>
+</div>
+
+<div class="endcard" id="endCard">
+<span class="end-title">Meeting ended.</span>
+<span class="muted">COMSKIL · Term 1 · Recording saved as COMSKIL_send.mp4</span>
+</div>
+
+<!-- DESKTOP LAYER -->
+<div class="desk" id="desk">
+<div class="wall kb"></div>
+<div class="wall summit" id="summit"></div>
+
+<div class="menubar">
+<span class="row20"><span class="dot12 white"></span><b id="appName">Files</b><span>Edit</span><span>Window</span><span>Help</span></span>
+<span>Sat Dec 5 · [9:00 AM]</span>
+</div>
+
+<div class="widgets">
+<div class="glass w-pad col10">
+<span class="eyebrow">TODAY</span>
+<span class="big-num">5</span>
+<span class="event"><span class="dot8 accent-bg"></span>COMSKIL · Session [10] · [9:15 AM]</span>
+</div>
+<div class="glass w-pad rem">
+<div class="rem-count"><span class="num32" id="remCount">3</span><span class="rem-title">Reminders</span></div>
+<div class="rem-list">
+<span class="rem-item"><span class="check" id="check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#0A0A0A" stroke-width="2"><path d="M2 5l2 2 4-4"/></svg></span><span id="remText">Start COMSKIL website</span></span>
+<span class="rem-item"><span class="check"></span>Refill chalk bag</span>
+<span class="rem-item"><span class="check"></span>Weekend hike: Mt. Pinatubo</span>
+</div>
+</div>
+<div class="glass w-pad project">
+<span class="col6"><span class="eyebrow">NEXT CLIMB</span><span class="proj-name">Good Climbs QC</span><span class="proj-sub">V5 project · Next week</span></span>
+<span class="num32">V5</span>
+</div>
+</div>
+
+<div class="glass notif" id="notif">
+<span class="app-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><rect x="2" y="5" width="11" height="10" rx="2"/><path d="M13 9l5-3v8l-5-3"/></svg></span>
+<span class="col2"><b>Meeting</b><span class="proj-sub">COMSKIL Session [10] is starting.</span></span>
+</div>
+
+<div class="glass dock" id="dock"></div>
+
+<div class="hint" id="hint">Scroll to join ↓<span class="hint-sub">Double-click anywhere for tips</span></div>
+<div class="fin" id="fin"><button class="btn light" type="button" id="replayBtn">Replay ↑</button><p class="fin-hint">or keep scrolling to go back to the start</p></div>
+</div>
+
+<!-- JOIN WINDOW -->
+<div class="win" id="win" aria-hidden="true">
+<div class="win-bar fade-in-win">
+<span class="tl" style="background:#FF5F57"></span><span class="tl" style="background:#FEBC2E"></span><span class="tl" style="background:#28C840"></span>
+<span class="win-title">Marcus Uno's meeting</span>
+</div>
+<div class="win-body fade-in-win">
+<div class="cam" role="img" aria-label="Camera off"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF4D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2.2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/><path d="M2.5 3.5 20.5 21"/></svg></div>
+<div class="row8"><span class="ctl dark">Audio</span><span class="ctl dark">Video</span></div>
+</div>
+<div class="win-foot fade-in-win">
+<span>Always show this preview when joining</span>
+<span class="start" id="startBtn">Start</span>
+</div>
+</div>
+
+<svg class="cursor" id="cursor" aria-hidden="true" width="22" height="28" viewBox="0 0 22 28"><path d="M2 2 L2 22 L7 17 L11 26 L14 25 L10 16 L17 16 Z" fill="#fff" stroke="#0A0A0A" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+</div>
+</div>
+<!-- INTRO: 3D laptop shown first; clicking it zooms into the desktop (intro.js) -->
+<div class="intro" id="intro" hidden>
+<button class="intro-open" type="button" id="introOpen">Open the laptop</button>
+<p class="intro-credit">3D laptop model by <a href="https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4" target="_blank" rel="noopener">jackbaeten</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Logo removed.</p>
+</div>
+<!-- Tips: shows after the intro (or on load without it); a double click at the start screen opens it again -->
+<div class="tips" id="tips" role="dialog" aria-modal="true" aria-labelledby="tipsTitle" hidden>
+<div class="tips-card">
+<h2 id="tipsTitle">How to explore</h2>
+<ul class="tips-list">
+<li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="3" width="12" height="20" rx="6"/><path d="M14 8v4"/><path d="M10 26l4-2 4 2"/></svg><span><b>Scroll to continue.</b> Use a trackpad, mouse wheel, arrow keys or swipe.</span></li>
+<li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="22" height="14" rx="3"/><path d="M16 17l3 7 1.5-3 3-1.5-7-3z"/></svg><span><b>Click on panels to view more</b> about each output.</span></li>
+<li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="22" height="10" rx="5"/><path d="M10 14h8"/></svg><span><b>Buttons skip ahead.</b> “Stop presenting” and “Leave” jump to the next part.</span></li>
+</ul>
+<div class="tips-foot">
+<p class="tips-hint"><b>Hint:</b> just keep scrolling. There’s more after the outputs.</p>
+<button class="btn light tips-close" type="button" id="tipsClose">Got it</button>
+</div>
+</div>
+</div>
+<!-- OUTPUT VIEW: opens when a showreel panel is clicked; filled from outputs.js -->
+<div class="ov-bg" id="ovBg" hidden></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+<header class="ov-meta">
+<h2 id="ovTitle" class="ov-title"></h2>
+<p class="ov-sub" id="ovSub"></p>
+</header>
+<a class="ov-original" id="ovOriginal" target="_blank" rel="noopener">Open original ↗</a>
+<div class="ov-content" id="ovContent">
+<section class="ov-card ov-hero" id="ovHero"></section>
+<div class="ov-reflection" id="ovReflection"></div>
+</div>
+<nav class="ov-bar" aria-label="Output navigation">
+<button class="ov-btn ov-ring" type="button" id="ovTop" aria-label="Back to top">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#FFFFFF26" stroke-width="2"/><circle id="ovRing" cx="22" cy="22" r="17" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="106.8" transform="rotate(-90 22 22)"/><path d="M22 27v-9M18 21.5l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+<div class="ov-pill">
+<button class="ov-btn ov-arrow" type="button" id="ovPrev" aria-label="Previous output">←</button>
+<span class="ov-pill-title" id="ovPillTitle"></span>
+<button class="ov-btn ov-arrow" type="button" id="ovNext" aria-label="Next output">→</button>
+</div>
+<button class="ov-btn ov-close" type="button" id="ovClose" aria-label="Close output">✕</button>
+</nav>
+</div>
+<script src="outputs.js"></script>
+<script src="main.js"></script>
+<script src="output-view.js"></script>
+<script type="module" src="intro.js"></script>
+<script nomodule>document.documentElement.classList.remove('intro-on');</script>
+</body>
+</html>
